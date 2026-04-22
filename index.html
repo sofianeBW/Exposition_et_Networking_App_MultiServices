@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Blog App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; text-align: center; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 20px; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Blog Application</h1>
+    <button onclick="fetchAPI()">Call Backend API</button>
+    <div id="result"></div>
+    
+    <script>
+        async function fetchAPI() {
+            try {
+                const response = await fetch('/api');
+                const text = await response.text();
+                document.getElementById('result').innerHTML = '<strong>API Response:</strong> ' + text;
+            } catch (error) {
+                document.getElementById('result').innerHTML = '<strong>Error:</strong> ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
